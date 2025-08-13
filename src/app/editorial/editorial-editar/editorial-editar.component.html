@@ -1,0 +1,76 @@
+<div *ngIf="mensaje" class="alert alert-danger mt-2">
+    {{ mensaje }}
+</div>
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Editar Editorial</h4>
+        </div>
+        <div class="card-body">
+            <form (ngSubmit)="actualizarEditorial()" #editorialForm="ngForm" novalidate>
+
+                <!-- Código de la Editorial -->
+                <div class="mb-3">
+                    <label for="codigoEditorial" class="form-label">Código de la Editorial</label>
+                    <input type="text" id="codigoEditorial" name="codigoEditorial" class="form-control"
+                        [(ngModel)]="editorial.codigoEditorial" readonly required maxlength="6" pattern="^EDI[0-9]{3}$"
+                        #codigoEditorial="ngModel" />
+                    <div *ngIf="codigoEditorial.invalid && codigoEditorial.touched" class="text-danger">
+                        <small *ngIf="codigoEditorial.errors?.['required']">El código es obligatorio.</small>
+                        <small *ngIf="codigoEditorial.errors?.['pattern']">Debe tener el formato EDI seguido de 3
+                            dígitos (Ej: EDI001).</small>
+                    </div>
+                </div>
+
+                <!-- Nombre de la Editorial -->
+                <div class="mb-3">
+                    <label for="nombreEditorial" class="form-label">Nombre de la Editorial</label>
+                    <input type="text" id="nombreEditorial" name="nombreEditorial" class="form-control"
+                        [(ngModel)]="editorial.nombreEditorial" required maxlength="30"
+                        pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ ]{3,}$" #nombreEditorial="ngModel" />
+                    <div *ngIf="nombreEditorial.invalid && nombreEditorial.touched" class="text-danger">
+                        <small *ngIf="nombreEditorial.errors?.['required']">El nombre es obligatorio.</small>
+                        <small *ngIf="nombreEditorial.errors?.['pattern']">Solo letras y espacios, mínimo 3
+                            caracteres.</small>
+                    </div>
+                </div>
+
+                <!-- Nombre del Contacto -->
+                <div class="mb-3">
+                    <label for="contacto" class="form-label">Nombre del Contacto</label>
+                    <input type="text" id="contacto" name="contacto" class="form-control"
+                        [(ngModel)]="editorial.contacto" required maxlength="30" pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ ]{3,}$"
+                        #contacto="ngModel" />
+                    <div *ngIf="contacto.invalid && contacto.touched" class="text-danger">
+                        <small *ngIf="contacto.errors?.['required']">El nombre del contacto es obligatorio.</small>
+                        <small *ngIf="contacto.errors?.['pattern']">Solo letras y espacios, mínimo 3 caracteres.</small>
+                    </div>
+                </div>
+
+                <!-- Teléfono -->
+                <div class="mb-3">
+                    <label for="telefono" class="form-label">Teléfono</label>
+                    <input type="text" id="telefono" name="telefono" class="form-control"
+                        [(ngModel)]="editorial.telefono" required maxlength="9" pattern="^[2678]\d{3}-\d{4}$"
+                        placeholder="Ej: 2222-1234" #telefono="ngModel" />
+                    <div *ngIf="telefono.invalid && telefono.touched" class="text-danger">
+                        <small *ngIf="telefono.errors?.['required']">El teléfono es obligatorio.</small>
+                        <small *ngIf="telefono.errors?.['pattern']">Debe tener el formato 0000-0000 e iniciar con 2, 6,
+                            7 o 8.</small>
+                    </div>
+                </div>
+
+                <!-- Botones -->
+                <div class="d-flex justify-content-between">
+                    <a routerLink="/editorial/listar" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-success" [disabled]="editorialForm.invalid">
+                        <i class="bi bi-save"></i> Actualizar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

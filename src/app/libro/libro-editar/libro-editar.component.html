@@ -1,0 +1,117 @@
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">Editar Libro</h4>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="actualizarLibro()" #libroForm="ngForm" novalidate>
+        <!-- Código del Libro -->
+        <div class="mb-3">
+          <label for="codigoLibro" class="form-label">Código del Libro</label>
+          <input type="text" id="codigoLibro" name="codigoLibro" class="form-control" required maxlength="6"
+            pattern="^LIB\d{3}$" [(ngModel)]="libro.codigoLibro" #codigoLibro="ngModel" readonly />
+          <div *ngIf="codigoLibro.invalid && codigoLibro.touched" class="text-danger">
+            <small *ngIf="codigoLibro.errors?.['required']">El código es obligatorio.</small>
+            <small *ngIf="codigoLibro.errors?.['pattern']">Debe tener el formato LIB seguido de 3 números, ej:
+              LIB123.</small>
+            <small *ngIf="codigoLibro.errors?.['maxlength']">Máximo 6 caracteres.</small>
+          </div>
+        </div>
+
+        <!-- Nombre del Libro -->
+        <div class="mb-3">
+          <label for="nombreLibro" class="form-label">Nombre del Libro</label>
+          <input type="text" id="nombreLibro" name="nombreLibro" class="form-control" required maxlength="100"
+            pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$" [(ngModel)]="libro.nombreLibro" #nombreLibro="ngModel" />
+          <div *ngIf="nombreLibro.invalid && nombreLibro.touched" class="text-danger">
+            <small *ngIf="nombreLibro.errors?.['required']">El nombre es obligatorio.</small>
+            <small *ngIf="nombreLibro.errors?.['pattern']">Solo se permiten letras y espacios.</small>
+            <small *ngIf="nombreLibro.errors?.['maxlength']">Máximo 100 caracteres.</small>
+          </div>
+        </div>
+
+        <!-- Descripción -->
+        <div class="mb-3">
+          <label for="descripcion" class="form-label">Descripción</label>
+          <textarea id="descripcion" name="descripcion" class="form-control" maxlength="255" required
+            [(ngModel)]="libro.descripcion" #descripcion="ngModel"></textarea>
+          <div *ngIf="descripcion.invalid && descripcion.touched" class="text-danger">
+            <small *ngIf="descripcion.errors?.['required']">La descripción es obligatoria.</small>
+            <small *ngIf="descripcion.errors?.['maxlength']">Máximo 255 caracteres.</small>
+          </div>
+        </div>
+
+        <!-- Existencias -->
+        <div class="mb-3">
+          <label for="existencias" class="form-label">Existencias</label>
+          <input type="number" id="existencias" name="existencias" class="form-control" required min="0"
+            [(ngModel)]="libro.existencias" #existencias="ngModel" />
+          <div *ngIf="existencias.invalid && existencias.touched" class="text-danger">
+            <small *ngIf="existencias.errors?.['required']">Las existencias son obligatorias.</small>
+            <small *ngIf="existencias.errors?.['min']">No puede ser un número negativo.</small>
+          </div>
+        </div>
+
+        <!-- Precio -->
+        <div class="mb-3">
+          <label for="precio" class="form-label">Precio</label>
+          <input type="number" id="precio" name="precio" class="form-control" required min="0" step="0.01"
+            [(ngModel)]="libro.precio" #precio="ngModel" />
+          <div *ngIf="precio.invalid && precio.touched" class="text-danger">
+            <small *ngIf="precio.errors?.['required']">El precio es obligatorio.</small>
+            <small *ngIf="precio.errors?.['min']">No puede ser un número negativo.</small>
+          </div>
+        </div>
+
+        <!-- Autor -->
+        <div class="mb-3">
+          <label for="autor" class="form-label">Autor</label>
+          <select id="autor" name="autor" class="form-select" required [(ngModel)]="libro.autor.codigoAutor"
+            #autor="ngModel">
+            <option value="" disabled>Seleccione un autor</option>
+            <option *ngFor="let autor of autores" [value]="autor.codigoAutor">{{ autor.nombreAutor }}</option>
+          </select>
+          <div *ngIf="autor.invalid && autor.touched" class="text-danger">
+            <small>Debe seleccionar un autor.</small>
+          </div>
+        </div>
+
+        <!-- Editorial -->
+        <div class="mb-3">
+          <label for="editorial" class="form-label">Editorial</label>
+          <select id="editorial" name="editorial" class="form-select" required
+            [(ngModel)]="libro.editorial.codigoEditorial" #editorial="ngModel">
+            <option value="" disabled>Seleccione una editorial</option>
+            <option *ngFor="let editorial of editoriales" [value]="editorial.codigoEditorial">{{
+              editorial.nombreEditorial }}</option>
+          </select>
+          <div *ngIf="editorial.invalid && editorial.touched" class="text-danger">
+            <small>Debe seleccionar una editorial.</small>
+          </div>
+        </div>
+
+        <!-- Género -->
+        <div class="mb-3">
+          <label for="genero" class="form-label">Género</label>
+          <select id="genero" name="genero" class="form-select" required [(ngModel)]="libro.genero.idGenero"
+            #genero="ngModel">
+            <option value="-1" disabled>Seleccione un género</option>
+            <option *ngFor="let genero of generos" [value]="genero.idGenero">{{ genero.nombreGenero }}</option>
+          </select>
+          <div *ngIf="(genero.invalid || libro.genero.idGenero === -1) && genero.touched" class="text-danger">
+            <small>Debe seleccionar un género.</small>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between">
+          <a routerLink="/libro/listar" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Cancelar
+          </a>
+          <button type="submit" class="btn btn-success" [disabled]="libroForm.invalid">
+            <i class="bi bi-save"></i> Actualizar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

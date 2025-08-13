@@ -1,0 +1,56 @@
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">Editar Género</h4>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="actualizarGenero()" #generoForm="ngForm" novalidate>
+
+        <!-- ID del Género (Solo lectura) -->
+        <div class="mb-3">
+          <label for="idGenero" class="form-label">ID del Género</label>
+          <input type="number" id="idGenero" name="idGenero" class="form-control" [(ngModel)]="genero.idGenero" readonly
+            required #idGenero="ngModel" />
+          <div *ngIf="idGenero.invalid && idGenero.touched" class="text-danger">
+            <small *ngIf="idGenero.errors?.['required']">El ID es obligatorio.</small>
+          </div>
+        </div>
+
+        <!-- Nombre del Género -->
+        <div class="mb-3">
+          <label for="nombreGenero" class="form-label">Nombre del Género</label>
+          <input type="text" id="nombreGenero" name="nombreGenero" class="form-control"
+            [(ngModel)]="genero.nombreGenero" required maxlength="40" pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ ]{3,}$"
+            placeholder="Ej: Fantasía" #nombreGenero="ngModel" />
+          <div *ngIf="nombreGenero.invalid && nombreGenero.touched" class="text-danger">
+            <small *ngIf="nombreGenero.errors?.['required']">El nombre del género es obligatorio.</small>
+            <small *ngIf="nombreGenero.errors?.['pattern']">Solo letras y espacios, mínimo 3 caracteres.</small>
+          </div>
+        </div>
+
+        <!-- Descripción -->
+        <div class="mb-3">
+          <label for="descripcion" class="form-label">Descripción</label>
+          <input type="text" id="descripcion" name="descripcion" class="form-control" [(ngModel)]="genero.descripcion"
+            required maxlength="100" pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ0-9 ,.]{5,}$"
+            placeholder="Ej: Género literario que incluye elementos fantásticos." #descripcion="ngModel" />
+          <div *ngIf="descripcion.invalid && descripcion.touched" class="text-danger">
+            <small *ngIf="descripcion.errors?.['required']">La descripción es obligatoria.</small>
+            <small *ngIf="descripcion.errors?.['pattern']">Mínimo 5 caracteres. Letras, números, espacios y signos
+              básicos permitidos.</small>
+          </div>
+        </div>
+
+        <!-- Botones -->
+        <div class="d-flex justify-content-between">
+          <a routerLink="/genero/listar" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Cancelar
+          </a>
+          <button type="submit" class="btn btn-success" [disabled]="generoForm.invalid">
+            <i class="bi bi-save"></i> Actualizar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

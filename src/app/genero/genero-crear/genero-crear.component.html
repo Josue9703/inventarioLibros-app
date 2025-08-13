@@ -1,0 +1,51 @@
+<div *ngIf="mensaje" class="alert alert-danger mt-2">
+    {{ mensaje }}
+</div>
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Crear Nuevo Género</h4>
+        </div>
+        <div class="card-body">
+            <form (ngSubmit)="guardarGenero()" #generoForm="ngForm" novalidate>
+
+                <!-- Nombre del Género -->
+                <div class="mb-3">
+                    <label for="nombreGenero" class="form-label">Nombre del Género</label>
+                    <input type="text" id="nombreGenero" name="nombreGenero" class="form-control" required
+                        maxlength="40" pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ ]{3,}$" placeholder="Ej: Fantasía"
+                        [(ngModel)]="genero.nombreGenero" #nombreGenero="ngModel" />
+                    <div *ngIf="nombreGenero.invalid && nombreGenero.touched" class="text-danger">
+                        <small *ngIf="nombreGenero.errors?.['required']">El nombre del género es obligatorio.</small>
+                        <small *ngIf="nombreGenero.errors?.['pattern']">Solo letras y espacios, mínimo 3
+                            caracteres.</small>
+                    </div>
+                </div>
+
+                <!-- Descripción del Género -->
+                <div class="mb-3">
+                    <label for="descripcion" class="form-label">Descripción del Género</label>
+                    <input type="text" id="descripcion" name="descripcion" class="form-control" required maxlength="100"
+                        pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ0-9 ,.]{5,}$"
+                        placeholder="Ej: Género literario que incluye elementos fantásticos."
+                        [(ngModel)]="genero.descripcion" #descripcion="ngModel" />
+                    <div *ngIf="descripcion.invalid && descripcion.touched" class="text-danger">
+                        <small *ngIf="descripcion.errors?.['required']">La descripción es obligatoria.</small>
+                        <small *ngIf="descripcion.errors?.['pattern']">Mínimo 5 caracteres. Letras, números, espacios y
+                            signos básicos permitidos.</small>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a routerLink="/genero/listar" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-success" [disabled]="generoForm.invalid">
+                        <i class="bi bi-save"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

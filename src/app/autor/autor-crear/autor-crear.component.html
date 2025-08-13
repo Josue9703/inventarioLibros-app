@@ -1,0 +1,60 @@
+<div *ngIf="mensaje" class="alert alert-danger mt-2">
+    {{ mensaje }}
+</div>
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Crear Nuevo Autor</h4>
+        </div>
+        <div class="card-body">
+            <form (ngSubmit)="guardarAutor()" #autorForm="ngForm" novalidate>
+                <!-- Código del Autor -->
+                <div class="mb-3">
+                    <label for="codigoAutor" class="form-label">Código del Autor</label>
+                    <input type="text" id="codigoAutor" name="codigoAutor" class="form-control" required maxlength="6"
+                        pattern="^AUT[0-9]{3}$" placeholder="Ej: AUT001" [(ngModel)]="autor.codigoAutor"
+                        #codigoAutor="ngModel" />
+                    <div *ngIf="codigoAutor.invalid && codigoAutor.touched" class="text-danger">
+                        <small *ngIf="codigoAutor.errors?.['required']">El código es obligatorio.</small>
+                        <small *ngIf="codigoAutor.errors?.['pattern']">Debe tener el formato AUT seguido de 3 dígitos (Ej:AUT001).</small>
+                    </div>
+                </div>
+
+                <!-- Nombre del Autor -->
+                <div class="mb-3">
+                    <label for="nombreAutor" class="form-label">Nombre del Autor</label>
+                    <input type="text" id="nombreAutor" name="nombreAutor" class="form-control" required maxlength="50"
+                        pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ ]{3,}$" placeholder="Ej: Gabriel García Márquez"
+                        [(ngModel)]="autor.nombreAutor" #nombreAutor="ngModel" />
+                    <div *ngIf="nombreAutor.invalid && nombreAutor.touched" class="text-danger">
+                        <small *ngIf="nombreAutor.errors?.['required']">El nombre es obligatorio.</small>
+                        <small *ngIf="nombreAutor.errors?.['pattern']">Solo letras y espacios, mínimo 3 caracteres.</small>
+                    </div>
+                </div>
+
+                <!-- Nacionalidad -->
+                <div class="mb-3">
+                    <label for="nacionalidad" class="form-label">Nacionalidad</label>
+                    <input type="text" id="nacionalidad" name="nacionalidad" class="form-control" required
+                        maxlength="50" pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ ]{3,}$" placeholder="Ej: Colombiana"
+                        [(ngModel)]="autor.nacionalidad" #nacionalidad="ngModel" />
+                    <div *ngIf="nacionalidad.invalid && nacionalidad.touched" class="text-danger">
+                        <small *ngIf="nacionalidad.errors?.['required']">La nacionalidad es obligatoria.</small>
+                        <small *ngIf="nacionalidad.errors?.['pattern']">Solo letras y espacios, mínimo 3 caracteres.</small>
+                    </div>
+                </div>
+
+                <!-- Botones -->
+                <div class="d-flex justify-content-between">
+                    <a routerLink="/autor/listar" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-success" [disabled]="autorForm.invalid">
+                        <i class="bi bi-save"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
